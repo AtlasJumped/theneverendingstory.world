@@ -16,7 +16,7 @@
     var L = latest(), n = 0; DATA.worlds.forEach(function (w) { n += w.pages.length; });
     M.innerHTML = '<section class="hero"><div class="eyebrow">A story the whole world adds to</div><h1>The Never-Ending Story</h1>' +
       '<p>One universe, many storytellers, and no last page. Every night the story grows: on the shared road where Mara and Evo walk, and in the far worlds each storyteller keeps. Tell us your day, and part of it may turn up in here too.</p>' +
-      '<div class="row"><a class="btn" href="#/w/road/1">Start at the beginning</a><a class="btn ghost" href="#/add">Add to the story</a></div></section>' +
+      '<div class="row"><a class="btn" href="#/w/cassian/1">Start with Cassian</a><a class="btn ghost" href="#/w/road/1">The Road</a><a class="btn ghost" href="#/add">Add to the story</a></div></section>' +
       (L ? '<div class="today"><h2>Newest page</h2><a class="t" href="#/w/' + L.w.id + '/' + L.p.num + '">' + esc(L.p.t) + '</a><p>' + esc(L.w.t) + ' &middot; by ' + esc(L.p.by) + ' &middot; ' + fmt(L.p.date) + '</p></div>' : '') +
       '<h2 class="sec">The worlds</h2><div class="worlds">' + DATA.worlds.map(function (w, i) {
         return '<a class="world" href="#/w/' + w.id + '"><canvas data-k="' + i + '" width="280" height="280" aria-hidden="true"></canvas><span class="by">' + esc(w.by) + '</span><h3>' + esc(w.t) + '</h3><p>' + esc(w.d) + '</p><span class="n">' + (w.pages.length ? w.pages.length + (w.pages.length === 1 ? ' page' : ' pages') + ' to read' : 'Being written now') + '</span></a>';
