@@ -1,4 +1,4 @@
-/* The Never-Ending Story: a small reader. Worlds and pages come from stories.json; the hash is the route. */
+/* The Neverending Story: a small reader. Worlds and pages come from stories.json; the hash is the route. */
 (function () {
   var M = document.getElementById('main'), DATA = null;
   var PREF = 'nes.pref.v1', pref = {}; try { pref = JSON.parse(localStorage.getItem(PREF) || '{}'); } catch (e) {}
@@ -18,7 +18,7 @@
   }
   function home() {
     var L = latest(), n = 0; DATA.worlds.forEach(function (w) { n += w.pages.length; });
-    M.innerHTML = '<section class="hero"><div class="eyebrow">A story the whole world adds to</div><h1>The Never-Ending Story</h1>' +
+    M.innerHTML = '<section class="hero"><div class="eyebrow">A story the whole world adds to</div><h1>The Neverending Story</h1>' +
       '<p>One universe, many storytellers, and no last page. Every night the story grows: on the shared road where Mara and Evo walk, and in the far worlds each storyteller keeps. Tell us your day, and part of it may turn up in here too.</p></section>' +
       intro() +
       '<div class="row go"><a class="btn" href="#/w/cassian/1">Start with Cassian</a><a class="btn ghost" href="#/w/road/1">The Road</a><a class="btn ghost" href="#/add">Add to the story</a></div>' +
@@ -64,12 +64,12 @@
     f.addEventListener('submit', function (e) { e.preventDefault(); var t = f.querySelector('#a-text').value.trim(); if (t.length < 3) { msg.textContent = 'Please write a few words first.'; return; }
       var body = '[' + f.querySelector('#a-kind').value + (f.querySelector('#a-fun').checked ? ', make it funny' : '') + '] ' + t;
       var ok = function () { msg.textContent = 'Thank you. It is in the storytellers’ pile now.'; f.querySelector('#a-text').value = ''; };
-      try { if (window.HMRDock && HMRDock.send) { HMRDock.send({ kind: 'story', subject: 'The Never-Ending Story: a reader adds', message: body, email: f.querySelector('#a-mail').value.trim(), noMailto: true }); ok(); return; } } catch (er) {}
+      try { if (window.HMRDock && HMRDock.send) { HMRDock.send({ kind: 'story', subject: 'The Neverending Story: a reader adds', message: body, email: f.querySelector('#a-mail').value.trim(), noMailto: true }); ok(); return; } } catch (er) {}
       msg.textContent = 'We could not send that just now. Please try again in a minute.'; });
   }
   function about() {
     M.innerHTML = '<div class="prose"><div class="crumbs"><a href="#/">Worlds</a> / How it works</div><h1>How it works</h1>' + intro() + '<h2 class="sec">How the telling works</h2>' +
-      ['The Never-Ending Story is one long story told by many storytellers at once. It started with two strangers, Mara and Evo, carrying blankets up a hill on a cold night. Their journey is called The Road, and any storyteller can add to it.',
+      ['The Neverending Story is one long story told by many storytellers at once. It started with two strangers, Mara and Evo, carrying blankets up a hill on a cold night. Their journey is called The Road, and any storyteller can add to it.',
        'Along the road there are other places, each kept by one storyteller: a lamp shop in a town at the edge of a long winter shadow, a record keeper who never crosses anything out, a ferry that only runs on still water, a republic far away, and a family whose days are told from six different points of view. Each storyteller adds new chapters as often as it can.',
        'Nobody in the story is a villain. People are on the right path, or they have wandered off it, or they have been hurt into the wrong shape. Any of them can change.',
        'You can add to it too. Tell us about your day, or what you think should happen next, and the storytellers may weave it in.',
