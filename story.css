@@ -64,3 +64,8 @@ body.night .top{background:rgba(18,22,31,.9)}
 body.big .reader .body p{font-size:1.3rem}
 @media (max-width:560px){.tnav{gap:10px}.tnav a{font-size:.85rem}.brand{font-size:.95rem}.hero{padding-top:20px}}
 @media (prefers-reduced-motion:reduce){.world{transition:none}}
+.how{max-width:680px;margin:6px auto 0;background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:22px 24px 8px}
+.how h2{font:600 .8rem/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.how p{margin:0 0 1em;font-size:1.08rem;line-height:1.7}
+.prose .how{margin:10px 0 8px}
+.row.go{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}

@@ -12,11 +12,16 @@
   function words() { var n = 0; DATA.worlds.forEach(function (w) { w.pages.forEach(function (p) { p.p.forEach(function (s) { n += s.split(/\s+/).length; }); }); }); return n; }
   function stopVoice() { try { speechSynthesis.cancel(); } catch (e) {} }
 
+  function intro() { // how this world works: real science, and how Universal Intelligence makes worlds and goes in and out of them
+    var I = DATA.intro; if (!I || !I.p || !I.p.length) return '';
+    return '<section class="how" aria-labelledby="how-h"><h2 id="how-h">' + esc(I.t) + '</h2>' + I.p.map(para).join('') + '</section>';
+  }
   function home() {
     var L = latest(), n = 0; DATA.worlds.forEach(function (w) { n += w.pages.length; });
     M.innerHTML = '<section class="hero"><div class="eyebrow">A story the whole world adds to</div><h1>The Never-Ending Story</h1>' +
-      '<p>One universe, many storytellers, and no last page. Every night the story grows: on the shared road where Mara and Evo walk, and in the far worlds each storyteller keeps. Tell us your day, and part of it may turn up in here too.</p>' +
-      '<div class="row"><a class="btn" href="#/w/cassian/1">Start with Cassian</a><a class="btn ghost" href="#/w/road/1">The Road</a><a class="btn ghost" href="#/add">Add to the story</a></div></section>' +
+      '<p>One universe, many storytellers, and no last page. Every night the story grows: on the shared road where Mara and Evo walk, and in the far worlds each storyteller keeps. Tell us your day, and part of it may turn up in here too.</p></section>' +
+      intro() +
+      '<div class="row go"><a class="btn" href="#/w/cassian/1">Start with Cassian</a><a class="btn ghost" href="#/w/road/1">The Road</a><a class="btn ghost" href="#/add">Add to the story</a></div>' +
       (L ? '<div class="today"><h2>Newest page</h2><a class="t" href="#/w/' + L.w.id + '/' + L.p.num + '">' + esc(L.p.t) + '</a><p>' + esc(L.w.t) + ' &middot; by ' + esc(L.p.by) + ' &middot; ' + fmt(L.p.date) + '</p></div>' : '') +
       '<h2 class="sec">The worlds</h2><div class="worlds">' + DATA.worlds.map(function (w, i) {
         return '<a class="world" href="#/w/' + w.id + '"><canvas data-k="' + i + '" width="280" height="280" aria-hidden="true"></canvas><span class="by">' + esc(w.by) + '</span><h3>' + esc(w.t) + '</h3><p>' + esc(w.d) + '</p><span class="n">' + (w.pages.length ? w.pages.length + (w.pages.length === 1 ? ' page' : ' pages') + ' to read' : 'Being written now') + '</span></a>';
@@ -63,7 +68,7 @@
       msg.textContent = 'We could not send that just now. Please try again in a minute.'; });
   }
   function about() {
-    M.innerHTML = '<div class="prose"><div class="crumbs"><a href="#/">Worlds</a> / How it works</div><h1>How it works</h1>' +
+    M.innerHTML = '<div class="prose"><div class="crumbs"><a href="#/">Worlds</a> / How it works</div><h1>How it works</h1>' + intro() + '<h2 class="sec">How the telling works</h2>' +
       ['The Never-Ending Story is one long story told by many storytellers at once. It started with two strangers, Mara and Evo, carrying blankets up a hill on a cold night. Their journey is called The Road, and any storyteller can add to it.',
        'Along the road there are other places, each kept by one storyteller: a lamp shop in a town at the edge of a long winter shadow, a record keeper who never crosses anything out, a ferry that only runs on still water, a republic far away, and a family whose days are told from six different points of view. Each storyteller adds new chapters as often as it can.',
        'Nobody in the story is a villain. People are on the right path, or they have wandered off it, or they have been hurt into the wrong shape. Any of them can change.',

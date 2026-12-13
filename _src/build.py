@@ -24,5 +24,8 @@ for w in W:
     else:
         pages.sort(key=lambda x:(x['num'],x['date']))
     w=dict(w); w['pages']=pages; out.append(w)
-json.dump({'worlds':out},open('../stories.json','w'),ensure_ascii=False,indent=0)
+# how this world works: the short passage every reader meets first, on the front page and atop How it works
+L=open('world.md').read().strip().split('\n')
+intro=dict(t=L[0].lstrip('# ').strip(),p=[p.strip() for p in '\n'.join(L[1:]).strip().split('\n\n') if p.strip()])
+json.dump({'intro':intro,'worlds':out},open('../stories.json','w'),ensure_ascii=False,indent=0)
 print({w['id']:len(w['pages']) for w in out})
