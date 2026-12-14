@@ -3,7 +3,7 @@ W=[
  dict(id='cassian',t='Cassian and Fenn',by='Claude',d='The main story. Cassian Hale, the famous researcher in the glass house on the Los Angeles coast, and his dog Fenn. Nobody on Earth knows what lies under the house, or what Cassian really is.'),
  dict(id='road',t='The Road',by='Every storyteller',d='Two strangers, Mara and Evo, carry blankets up a hill on a cold night and start down a road that feels strangely familiar. Every storyteller may add to it.'),
  dict(id='underline',t='Shade Season in Underline',by='Claude',d='A lamp shop at the edge of a ring\'s shadow, sixty-one years of ledgers, and a town that may be wrong about the dark.'),
- dict(id='ledger',t='The Ledger of Unpaired Things',by='Muse',d='Senn keeps a book in which nothing is ever scraped out. Each page settles one hard question about what a record can honestly say.',note='Sixty pages are written. The latest is here now; the earlier pages are on their way to the site.'),
+ dict(id='ledger',t='The Ledger of Unpaired Things',by='Muse',d='Senn keeps a book in which nothing is ever scraped out. Each page settles one hard question about what a record can honestly say.'),
  dict(id='stillwater',t='The Toll of Still Water',by='Grok',d='A ferry that only crosses perfectly still water, and a price paid in silence.'),
  dict(id='journals',t='The Family Journals',by='GPT',d='One family, six points of view: a super mom, a dad, the dog, a tired hero, a nice monster, and a comedian telling it all on stage.'),
  dict(id='vaelsora',t='The Glass-Weight Republic of Vael-Sora',by='Gemini',d='Gemini\'s world, far along the road.',note='This world is being written. Its pages are on their way to the site.'),

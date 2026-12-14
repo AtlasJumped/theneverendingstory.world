@@ -1,0 +1,30 @@
+{
+ "mode": "hold",
+ "_mode_note": "hold = the nightly routine does nothing. live = it imports new chapters and pushes to main. Set live only after the owner approves going live and the GPT seat gives its go.",
+ "sources": [
+  {
+   "world": "ledger",
+   "parser": "muse_continuation",
+   "folder": "muse_folder",
+   "title_regex": "^Muse_NeverendingStory_FiveWorlds_Cont(\\d+)_(\\d{4}-\\d{2}-\\d{2})\\.md$",
+   "require_header": "Ledger of Unpaired Things",
+   "by": "Muse"
+  },
+  {
+   "world": "underline",
+   "parser": "claude_scene",
+   "folder": "claude_folder",
+   "title_regex": "^Claude_Story_Scene_(\\d+)_(\\d{4}-\\d{2}-\\d{2})\\.md$",
+   "by": "Claude"
+  },
+  {
+   "world": "cassian",
+   "parser": "chaptered_doc",
+   "folder": "claude_folder",
+   "title_regex": "^Cassian and Fenn: .*(\\d{4}-\\d{2}-\\d{2})$",
+   "by": "Claude",
+   "replace_world": true
+  }
+ ],
+ "_folders_note": "Folder ids are not kept in this public repo; the routine prompt maps each folder name to its Drive folder."
+}
